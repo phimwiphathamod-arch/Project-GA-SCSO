@@ -34,6 +34,19 @@ python GA-SCSO.py
 
 The script performs 10-fold cross-validation and saves the summary results to `GA_SCSO_Result.csv`.
 
+## Output Images
+
+After running the script, the following images are generated:
+
+- `GA_SCSO_Summary_Table.png` - summary table of fold results, average, and standard deviation.
+- `GA_SCSO_Accuracy.png` - accuracy plot for train and test results across folds.
+
+### Example Output
+
+![GA-SCSO Performance Summary](GA_SCSO_Summary_Table.png)
+
+![GA-SCSO Accuracy per Fold](GA_SCSO_Accuracy.png)
+
 ## Notes
 
 - `GA-SCSO.py` currently loads the dataset from the local path `D:\GA\breast_cancer_normalized.csv`. If you move the project, update the file path accordingly or modify the script to use a relative path.

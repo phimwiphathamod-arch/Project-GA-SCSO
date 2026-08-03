@@ -375,6 +375,24 @@ result_df = summary(results)
 print("\n GA-SCSO Performance Summary ")
 print(result_df)
 result_df.to_csv("GA_SCSO_Result.csv", index=False)
+
+# Save summary table image
+plt.figure(figsize=(12, 4))
+plt.axis('off')
+tbl = plt.table(
+    cellText=result_df.values,
+    colLabels=result_df.columns,
+    loc='center',
+    cellLoc='center'
+)
+tbl.auto_set_font_size(False)
+tbl.set_fontsize(8)
+tbl.scale(1, 1.5)
+plt.title("GA-SCSO Performance Summary", pad=20)
+plt.savefig("GA_SCSO_Summary_Table.png", bbox_inches='tight')
+plt.close()
+
+# Save accuracy plot
 plt.figure(figsize=(8, 5))
 fold_only_df = result_df.iloc[:-2]
 plt.plot(fold_only_df["Fold"], fold_only_df["Test Accuracy"], marker="o", label="Test Accuracy")
@@ -384,4 +402,6 @@ plt.ylabel("Accuracy")
 plt.title("GA-SCSO Accuracy per Fold")
 plt.grid(True)
 plt.legend()
+plt.tight_layout()
+plt.savefig("GA_SCSO_Accuracy.png", bbox_inches='tight')
 plt.show()
